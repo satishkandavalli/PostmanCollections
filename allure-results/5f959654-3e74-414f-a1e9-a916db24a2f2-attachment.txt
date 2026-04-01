@@ -1,0 +1,6 @@
+{
+    "name":"Winnifred",
+"gender":"female",
+"email":"Izaiah36@yahoo.com",
+"status":"active"
+}

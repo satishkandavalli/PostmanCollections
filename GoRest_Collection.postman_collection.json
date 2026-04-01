@@ -1,0 +1,583 @@
+{
+  "info": {
+    "_postman_id": "6e3ac37a-6477-4ccf-9089-449d064901ee",
+    "name": "GoRest_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20979684"
+  },
+  "item": [
+    {
+      "name": "GoRest POST URL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let responsebody = pm.response.json();\r",
+              "pm.test(\"Status validation\", () => {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"response time validation\", () => {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"response body validation\", () => {\r",
+              "\r",
+              "    //Object de structuring\r",
+              "    let { id, name, email, gender, status } = responsebody;\r",
+              "    pm.expect(responsebody.id).to.be.a(\"Number\");\r",
+              "    pm.expect(responsebody.name).to.be.a(\"String\");\r",
+              "    pm.expect(responsebody.email).to.be.a(\"String\");\r",
+              "    pm.expect(responsebody.gender).to.be.a(\"String\");\r",
+              "    pm.expect(responsebody.status).to.be.a(\"String\");\r",
+              "    pm.expect(responsebody.email).to.contain('@');\r",
+              "    pm.expect(responsebody).to.have.all.keys(\"id\", \"name\", \"email\", \"gender\", \"status\");\r",
+              "\r",
+              "    let requestbody = JSON.parse(pm.request.body.raw);\r",
+              "    pm.expect(responsebody.name).equal(requestbody.name);\r",
+              "    pm.expect(responsebody.email).equal(requestbody.email);\r",
+              "    pm.expect(responsebody.gender).equal(requestbody.gender);\r",
+              "    pm.expect(responsebody.status).equal(requestbody.status);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"cookies validation\", ()=> {\r",
+              "    pm.expect(pm.response.cookies.has('')).to.be.true;\r",
+              "    pm.expect(pm.response.cookies.get('')).to.not.be.empty;\r",
+              "})\r",
+              "\r",
+              "pm.test(\"headers validation\", ()=>{\r",
+              "    console.log(pm.response.headers);\r",
+              "    pm.response.to.have.header('content-type');\r",
+              "pm.expect(pm.response.headers.has('content-type')).to.be.true;\r",
+              "pm.expect(pm.response.headers.get('content-type')).to.include(\"json\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"{{firstname}}\",\r\n\"gender\":\"{{gender}}\",\r\n\"email\":\"{{email}}\",\r\n\"status\":\"{{status}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users"
+          ]
+        },
+        "description": "Generated from cURL: curl -i -H \"Content-Type:application/json\" \\\r\n  -H \"Authorization: Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341\" \\\r\n  -XPOST \"https://xpjhgxfthnjvkgftggik.supabase.co/functions/v1/rest-api/public/v2/users\" \\\r\n  -d '{\"name\":\"Test\",\"gender\":\"male\",\"email\":\"t@e.com\",\"status\":\"active\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "status and Gender",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();\r",
+              "let queryparam = pm.request.url.query.all();\r",
+              "\r",
+              "pm.test(\"Query Param Validation\", () => {\r",
+              "\r",
+              "    for (let i = 0; i < queryparam.length; i++) {\r",
+              "        if (queryparam[i] == 'gender') {\r",
+              "            let status = response.map(s => s.gender).every(s => s == queryparam[i].value);\r",
+              "            pm.expect(status).to.be.true;\r",
+              "        }\r",
+              "        else if (queryparam[i] == 'status') {\r",
+              "            let status = response.map(s => s.gender).every(s => s == queryparam[i].value);\r",
+              "            pm.expect(status).to.be.true;\r",
+              "        }\r",
+              "\r",
+              "    }\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users?status=active&gender=female",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "active"
+            },
+            {
+              "key": "gender",
+              "value": "female"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pagination",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "let response = pm.response.json();\r",
+              "let queryparams = pm.request.url.query.all();\r",
+              "\r",
+              "\r",
+              "pm.test(\"To verify Pagination\", () => {\r",
+              "    for (let i = 0; i < queryparams.length; i++) {\r",
+              "        if (queryparams[i] == 'per_page') {\r",
+              "            pm.expect(response.length).equal(Number(queryparams[i].value));\r",
+              "        }\r",
+              "\r",
+              "    }\r",
+              "\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users?per_page=2&page=3",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "per_page",
+              "value": "2"
+            },
+            {
+              "key": "page",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "let response = pm.response.json();\r",
+              "let queryparams = pm.request.url.query.all();\r",
+              "\r",
+              "\r",
+              "pm.test(\"To verify Pagination\", () => {\r",
+              "    for (let i = 0; i < queryparams.length; i++) {\r",
+              "        if (queryparams[i] == 'per_page') {\r",
+              "            pm.expect(response.length).equal(Number(queryparams[i].value));\r",
+              "        }\r",
+              "\r",
+              "    }\r",
+              "\r",
+              "\r",
+              "});\r",
+              "\r",
+              "//creating an array of ids and storing as variable for later use\r",
+              "let idArray =response.map(s=>s.id);\r",
+              "pm.variables.set(\"id array\", idArray);\r",
+              "console.log(idArray);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sorting Data",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users?sort_by=name&order=asc",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "sort_by",
+              "value": "name"
+            },
+            {
+              "key": "order",
+              "value": "desc",
+              "disabled": true
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetching Data for a user Path Parameter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();\r",
+              "let pathparms = pm.request.url.path;\r",
+              "console.log(pathparms)\r",
+              "pm.test(\"path parameters validation\", ()=>{\r",
+              "pm.expect(response.id).equal(Number(pathparms[pathparms.length-1]));\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users/:userid",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users",
+            ":userid"
+          ],
+          "query": [
+            {
+              "key": "order",
+              "value": "desc",
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "userid",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "put request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let arrayid = pm.variables.get(\"id array\")\r",
+              "\r",
+              "if(Array.isArray(arrayid)&&arrayid.length>0)\r",
+              "{\r",
+              "\tlet pathId = arrayid.pop();\r",
+              "    console.log(pathId)\r",
+              "\tpm.variables.set(\"IDput\", pathId)\r",
+              "\tpm.execution.setNextRequest(\"put request\")\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n        \"status\": \"active\"\r\n \r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GOREST}}/functions/v1/rest-api/public/v2/users/:ID",
+          "host": [
+            "{{GOREST}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "rest-api",
+            "public",
+            "v2",
+            "users",
+            ":ID"
+          ],
+          "variable": [
+            {
+              "key": "ID",
+              "value": "{{IDput}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "if(pm.info.requestName==\"GoRest POST URL\")\r",
+          "  {\r",
+          " if(pm.iterationData && pm.iterationData.get(\"name\"))\r",
+          "  {\r",
+          "    pm.variables.set(\"firstname\", pm.iterationData.get(\"name\"));\r",
+          "\tpm.variables.set(\"email\", pm.iterationData.get(\"email\"));\r",
+          "\tpm.variables.set(\"gender\", pm.iterationData.get(\"gender\"));\r",
+          "\tpm.variables.set(\"status\", pm.iterationData.get(\"status\"));\r",
+          "  }\r",
+          "  else\r",
+          "    {\r",
+          "     pm.variables.set(\"firstname\", pm.variables.replaceIn(\"{{$randomFirstName}}\"));\r",
+          "  pm.variables.set(\"email\", pm.variables.replaceIn(\"{{$randomEmail}}\"));\r",
+          "  \r",
+          "  let genders = [\"male\", \"female\"]\r",
+          "  pm.variables.set(\"gender\", genders[Math.floor(Math.random()*2)]);\r",
+          "  \r",
+          "  let status = [\"active\", \"inactive\"];\r",
+          "  pm.variables.set(\"status\", status[Math.floor(Math.random()*2)]);\r",
+          "\r",
+          "    }\r",
+          "\r",
+          "  }\r",
+          "  // adding headers to every requestName\r",
+          " pm.request.headers.add({\r",
+          "    key : \"Authorization\",\r",
+          "    value : \"Bearer \" + pm.collectionVariables.get(\"AuthToken\")\r",
+          "    });\r",
+          "\r",
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "AuthToken",
+      "value": "2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341"
+    }
+  ]
+}

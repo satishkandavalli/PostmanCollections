@@ -1,0 +1,12 @@
+{
+    "Authorization": "Bearer 2606679bfede73223efcf3dc9f7d85fa840ad7ca3b1f28667116e43c830de341",
+    "Content-Type": "application/json",
+    "User-Agent": "PostmanRuntime/7.39.1",
+    "Accept": "*/*",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "2715b458-d136-4e0a-bcd6-f404c128528c",
+    "Host": "xpjhgxfthnjvkgftggik.supabase.co",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
+    "Content-Length": "43"
+}

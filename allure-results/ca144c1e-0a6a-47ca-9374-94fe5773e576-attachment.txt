@@ -1,0 +1,29 @@
+if(pm.info.requestName=="GoRest POST URL")
+  {
+ if(pm.iterationData && pm.iterationData.get("name"))
+  {
+    pm.variables.set("firstname", pm.iterationData.get("name"));
+	pm.variables.set("email", pm.iterationData.get("email"));
+	pm.variables.set("gender", pm.iterationData.get("gender"));
+	pm.variables.set("status", pm.iterationData.get("status"));
+  }
+  else
+    {
+     pm.variables.set("firstname", pm.variables.replaceIn("{{$randomFirstName}}"));
+  pm.variables.set("email", pm.variables.replaceIn("{{$randomEmail}}"));
+  
+  let genders = ["male", "female"]
+  pm.variables.set("gender", genders[Math.floor(Math.random()*2)]);
+  
+  let status = ["active", "inactive"];
+  pm.variables.set("status", status[Math.floor(Math.random()*2)]);
+
+    }
+
+  }
+  // adding headers to every requestName
+ pm.request.headers.add({
+    key : "Authorization",
+    value : "Bearer " + pm.collectionVariables.get("AuthToken")
+    });
+
